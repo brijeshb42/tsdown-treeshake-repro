@@ -1,10 +1,10 @@
-# Repro to demonstrate non tree-shakability of rolldown's build output
+# Repro to demonstrate non tree-shakability of tsdown's build output
 
 1. Clone and change into the projest directory -
 
 ```sh
-git clone https://github.com/brijeshb42/rolldown-treeshake-repro.git
-cd rolldown-treeshake-repro
+git clone https://github.com/brijeshb42/tsdown-treeshake-repro.git
+cd tsdown-treeshake-repro
 ```
 
 2. Install dependencies
@@ -28,7 +28,7 @@ main();
 
 Here, since in the source `App.ts`, it was only using `hello.hello1.hello12` in the code, the final bundle only contains `hello12`.
 
-6. Now run `npm run build:lib` and update the import in `App.ts` to be from `'./lib/index.js'` to point to the file built by rolldown instead.
+6. Now run `npm run build:lib` and update the import in `App.ts` to be from `'./lib/index.js'` to point to the file built by tsdown instead.
 7. Rebuild the vite project with `npm run build` and inspect the output in `dist/assets/index-[hash].js`. It'll contain something like -
 
 ```js
@@ -55,4 +55,4 @@ function main() {
 main();
 ```
 
-This contains some runtime code by rolldown (not significant for a big project). But it also contains the imports that are not actually used in the source `App.ts`, in this case, `hello11` is not used but is still part of the code.
+This contains some runtime code by tsdown (not significant for a big project). But it also contains the imports that are not actually used in the source `App.ts`, in this case, `hello11` is not used but is still part of the code.
